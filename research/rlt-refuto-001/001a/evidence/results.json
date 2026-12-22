@@ -1,0 +1,429 @@
+{
+ "schema": "rlt-refuto-001a/results/1",
+ "milestone": "RLT-REFUTO-001A",
+ "repository": "corrigenda",
+ "extracted_from": "the evidence of the coordination repository, thinkthoughts/Refuto",
+ "candidate_commit": "3155a19dd4044eac5e9605ab1c60b52a3ff4115b",
+ "registration_sha256": "a22f181dd25ef895419f2b771e3ba55bfef188a3dc0cf651ff018f98abbd1276",
+ "harness_sha256": "1256d948ccd2eb419d901baad988fa2c0503b014d61fdcec9b82d8b101a91a3e",
+ "started_utc": "2026-12-22T13:48:30Z",
+ "host": {
+  "os": "Ubuntu 24.04.5 LTS",
+  "kernel": "6.18.44-fc-v4990",
+  "machine": "x86_64",
+  "cpus": 2,
+  "memory_mb": {
+   "MemTotal": 8023,
+   "SwapTotal": 0
+  },
+  "uid": 30033,
+  "python": "3.14.6"
+ },
+ "tools": {
+  "git": "git version 2.43.0",
+  "uv": "uv 0.11.32 (x86_64-unknown-linux-gnu)",
+  "bwrap": "bubblewrap 0.9.0",
+  "elan": "elan 3.1.0"
+ },
+ "facts": {
+  "corrigenda_verify": {
+   "selection_sha256": "7491e8c0173824ec5e3954650ca9e33a941703c16df42c75de8493bf3929619f",
+   "selection_sha256_matches": true,
+   "checksums_verified": 894,
+   "frame_count": 516,
+   "heldout_count": 220,
+   "pilot_count": 20,
+   "labels_validated": 220,
+   "pr_dirs_present": 220,
+   "denominator_by_group": {
+    "main": {
+     "in": 112,
+     "out_sorry": 49,
+     "out_no_meaning_change": 9
+    },
+    "early": {
+     "in": 32,
+     "out_sorry": 16,
+     "out_no_meaning_change": 2
+    }
+   },
+   "errors_by_group": {
+    "main": {
+     "false": 30,
+     "mixed": 17,
+     "too_strong": 18,
+     "too_weak": 18,
+     "trivial": 11,
+     "unknown_status": 6,
+     "wrong_definition": 12
+    },
+    "early": {
+     "false": 20,
+     "mixed": 4,
+     "too_weak": 1,
+     "trivial": 6,
+     "wrong_definition": 1
+    }
+   }
+  },
+  "corrigenda_files_outside_checksums": [
+   ".gitignore",
+   "CITATION.cff",
+   "LICENSE",
+   "NOTICE",
+   "README.md",
+   "SHA256SUMS",
+   "pyproject.toml",
+   "src/corrigenda/__init__.py",
+   "src/corrigenda/cli.py",
+   "src/corrigenda/html_review.py",
+   "src/corrigenda/mechanical.py",
+   "src/corrigenda/models.py",
+   "src/corrigenda/py.typed",
+   "src/corrigenda/store.py",
+   "src/corrigenda/workspace.py",
+   "tests/test_corrigenda.py",
+   "uv.lock"
+  ],
+  "corrigenda_out_sorry": {
+   "flagged_theorem": 58,
+   "vacuous": [
+    1220,
+    5829
+   ],
+   "through_a_definition": [
+    1266,
+    5230,
+    5491,
+    5747,
+    6488
+   ]
+  }
+ },
+ "checks": [
+  {
+   "id": "host.tools",
+   "dimension": "execution",
+   "status": "PASS",
+   "required": true,
+   "detail": "git, uv and bubblewrap are installed",
+   "expected": null,
+   "observed": {
+    "git": "git version 2.43.0",
+    "uv": "uv 0.11.32 (x86_64-unknown-linux-gnu)",
+    "bwrap": "bubblewrap 0.9.0",
+    "elan": "elan 3.1.0"
+   }
+  },
+  {
+   "id": "host.sandbox",
+   "dimension": "isolation",
+   "status": "PASS",
+   "required": true,
+   "detail": "bubblewrap gives fresh user, network and PID namespaces, no network and no home directory",
+   "expected": null,
+   "observed": {
+    "outside": [
+     "user:[4026531837]",
+     "net:[4026531833]",
+     "pid:[4026531836]"
+    ],
+    "inside": [
+     "user:[4026532318]",
+     "net:[4026532269]",
+     "pid:[4026532267]"
+    ],
+    "interfaces": [
+     "lo"
+    ]
+   }
+  },
+  {
+   "id": "host.lean",
+   "dimension": "identity",
+   "status": "PASS",
+   "required": true,
+   "detail": "Lean reports the registered release commit",
+   "expected": "5045d0056413266e57c625dcd7c365b10e377c52",
+   "observed": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+  },
+  {
+   "id": "identity.corrigenda.tree",
+   "dimension": "identity",
+   "status": "PASS",
+   "required": true,
+   "detail": "the registered commit has the registered tree",
+   "expected": "41da4f2ccf49cf1a6caca4defee3cec518e6d02d",
+   "observed": "41da4f2ccf49cf1a6caca4defee3cec518e6d02d"
+  },
+  {
+   "id": "identity.corrigenda.main",
+   "dimension": "identity",
+   "status": "PASS",
+   "required": true,
+   "detail": "the fork's main is still the registered commit",
+   "expected": "226225c780cc01c3d5150d5d82203d16018d3af6",
+   "observed": "226225c780cc01c3d5150d5d82203d16018d3af6"
+  },
+  {
+   "id": "identity.corrigenda.fsck",
+   "dimension": "artifact-integrity",
+   "status": "PASS",
+   "required": true,
+   "detail": "git fsck finds no damaged object",
+   "expected": null,
+   "observed": null
+  },
+  {
+   "id": "identity.corrigenda.branch",
+   "dimension": "identity",
+   "status": "PASS",
+   "required": true,
+   "detail": "the research branch only adds files under plans/ and research/rlt-refuto-001/",
+   "expected": null,
+   "observed": []
+  },
+  {
+   "id": "identity.corrigenda.upstream",
+   "dimension": "identity",
+   "status": "PASS",
+   "required": false,
+   "detail": "upstream main equals the registered commit (upstream may move on after registration)",
+   "expected": "226225c780cc01c3d5150d5d82203d16018d3af6",
+   "observed": [
+    "226225c780cc01c3d5150d5d82203d16018d3af6"
+   ]
+  },
+  {
+   "id": "corrigenda.sync",
+   "dimension": "execution",
+   "status": "PASS",
+   "required": true,
+   "detail": "locked install",
+   "expected": "exit 0",
+   "observed": "exit 0"
+  },
+  {
+   "id": "corrigenda.verify",
+   "dimension": "artifact-integrity",
+   "status": "PASS",
+   "required": true,
+   "detail": "`corrigenda verify` (upstream's own integrity check)",
+   "expected": "exit 0",
+   "observed": "exit 0"
+  },
+  {
+   "id": "corrigenda.mypy",
+   "dimension": "execution",
+   "status": "PASS",
+   "required": true,
+   "detail": "mypy",
+   "expected": "exit 0",
+   "observed": "exit 0"
+  },
+  {
+   "id": "corrigenda.pytest",
+   "dimension": "execution",
+   "status": "PASS",
+   "required": true,
+   "detail": "tests",
+   "expected": "exit 0",
+   "observed": "exit 0"
+  },
+  {
+   "id": "corrigenda.list",
+   "dimension": "coverage",
+   "status": "PASS",
+   "required": true,
+   "detail": "the CLI lists the scored items",
+   "expected": 144,
+   "observed": 144
+  },
+  {
+   "id": "corrigenda.checksums",
+   "dimension": "artifact-integrity",
+   "status": "PASS",
+   "required": true,
+   "detail": "894 listed digests match and no tracked dataset file is unlisted",
+   "expected": null,
+   "observed": {
+    "bad": [],
+    "unlisted": []
+   }
+  },
+  {
+   "id": "corrigenda.selection",
+   "dimension": "artifact-integrity",
+   "status": "PASS",
+   "required": true,
+   "detail": "selection.json has the published digest",
+   "expected": null,
+   "observed": null
+  },
+  {
+   "id": "corrigenda.counts",
+   "dimension": "coverage",
+   "status": "PASS",
+   "required": true,
+   "detail": "independent recount: 220 held out, 144 scored, 76 excluded (65 out_sorry, 11 out_no_meaning_change)",
+   "expected": {
+    "main": {
+     "in": 112,
+     "out_sorry": 49,
+     "out_no_meaning_change": 9
+    },
+    "early": {
+     "in": 32,
+     "out_sorry": 16,
+     "out_no_meaning_change": 2
+    }
+   },
+   "observed": {
+    "main": {
+     "in": 112,
+     "out_sorry": 49,
+     "out_no_meaning_change": 9
+    },
+    "early": {
+     "in": 32,
+     "out_sorry": 16,
+     "out_no_meaning_change": 2
+    }
+   }
+  },
+  {
+   "id": "corrigenda.disjoint",
+   "dimension": "coverage",
+   "status": "PASS",
+   "required": true,
+   "detail": "the main, early and pilot splits are disjoint and no held-out item is in the exposed list",
+   "expected": null,
+   "observed": null
+  },
+  {
+   "id": "corrigenda.exclusions",
+   "dimension": "coverage",
+   "status": "PASS",
+   "required": true,
+   "detail": "out_sorry splits into 58 flagged theorems, 5 changed definitions and 2 items with no affected theorem in the file",
+   "expected": [
+    65,
+    58,
+    [
+     1220,
+     5829
+    ]
+   ],
+   "observed": [
+    65,
+    58,
+    [
+     1220,
+     5829
+    ]
+   ]
+  },
+  {
+   "id": "corrigenda.recorded-builds",
+   "dimension": "artifact-integrity",
+   "status": "PASS",
+   "required": true,
+   "detail": "upstream's build records all say exit 0 (recorded by upstream, not rebuilt here)",
+   "expected": null,
+   "observed": null
+  },
+  {
+   "id": "corrigenda.bundle",
+   "dimension": "artifact-integrity",
+   "status": "PASS",
+   "required": true,
+   "detail": "the release bundle has the digest pinned in the source",
+   "expected": null,
+   "observed": null
+  },
+  {
+   "id": "corrigenda.provenance",
+   "dimension": "provenance",
+   "status": "PASS",
+   "required": true,
+   "detail": "for all 220 items the upstream history gives the recorded parent, merge commit, toolchain, path and diff",
+   "expected": null,
+   "observed": {
+    "parent": [],
+    "merge": [],
+    "diff": [],
+    "toolchain": [],
+    "path": []
+   }
+  },
+  {
+   "id": "corrigenda.review",
+   "dimension": "artifact-integrity",
+   "status": "PASS",
+   "required": true,
+   "detail": "upstream's mechanical review re-derives every sorry flag and exclusion from the sources",
+   "expected": null,
+   "observed": {
+    "items_checked": 220,
+    "declarations_checked": 310
+   }
+  },
+  {
+   "id": "findings.F-005",
+   "dimension": "finding",
+   "status": "PASS",
+   "required": false,
+   "detail": "item 5829 is excluded as out_sorry, though two theorems in another file use the changed definition and their statements contain no sorry",
+   "expected": null,
+   "observed": [
+    "theorem erdos_1105.parts.i : answer(True) ↔",
+    "theorem erdos_1105.parts.ii : answer(True) ↔"
+   ]
+  },
+  {
+   "id": "corrigenda.checkout-before",
+   "dimension": "provenance",
+   "status": "PASS",
+   "required": true,
+   "detail": "item 561 is materialized at its before commit without history",
+   "expected": null,
+   "observed": null
+  },
+  {
+   "id": "corrigenda.checkout-after",
+   "dimension": "provenance",
+   "status": "PASS",
+   "required": true,
+   "detail": "item 561 is materialized at its after commit without history",
+   "expected": null,
+   "observed": null
+  },
+  {
+   "id": "corrigenda.build-561",
+   "dimension": "coverage",
+   "status": "UNSUPPORTED",
+   "required": false,
+   "detail": "not built: its imports need all of Mathlib at Lean v4.17.0, which the resource policy rules out",
+   "expected": null,
+   "observed": true
+  },
+  {
+   "id": "findings.F-004-corrigenda",
+   "dimension": "finding",
+   "status": "PASS",
+   "required": false,
+   "detail": "with bubblewrap absent the default sandbox mode `auto` builds unsandboxed and says nothing",
+   "expected": null,
+   "observed": "none"
+  },
+  {
+   "id": "corrigenda.untouched",
+   "dimension": "identity",
+   "status": "PASS",
+   "required": true,
+   "detail": "the baseline checkout is unmodified after every stage",
+   "expected": null,
+   "observed": []
+  }
+ ]
+}
